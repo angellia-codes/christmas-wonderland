@@ -3,6 +3,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Snowfall } from "@/components/snowfall";
+import { VisitPing } from "@/components/visit-ping";
 import { fontVariables } from "@/features/editor/fonts";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />
           <Snowfall />
+          <VisitPing />
         </MotionProvider>
       </body>
     </html>

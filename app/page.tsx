@@ -4,7 +4,7 @@ import * as motion from "motion/react-client";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { activities } from "@/lib/activities";
 import { ActivityCard } from "@/components/activity-card";
-import { Rudy } from "@/components/rudy";
+import { HeroRudy, Welcome } from "@/components/welcome";
 import { clayButton } from "@/components/clay-button";
 
 const rise = (delay: number) => ({
@@ -68,14 +68,11 @@ export default function Home() {
                 className="h-auto w-full"
               />
             </div>
-            <Rudy
-              bubble="left"
-              message="Hi, I'm Rudy! Pick an activity and let's make magic!"
-              className="absolute -right-2 -bottom-14 w-28 sm:-right-8 sm:w-40"
-            />
+            <HeroRudy className="absolute -right-2 -bottom-14 w-28 sm:-right-8 sm:w-40" />
           </motion.div>
         </div>
       </section>
+      <Welcome />
 
       {/* Activities */}
       <section id="activities" className="scroll-mt-24 px-4 pt-10 pb-20 sm:px-6">
@@ -138,13 +135,13 @@ export default function Home() {
       </section>
 
       {/* Closing band */}
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-panel bg-red px-6 py-10 text-center text-snow clay-float sm:py-12">
+      <section className="px-4 pb-12 sm:px-6">
+        <div className="relative mx-auto max-w-2xl overflow-hidden rounded-panel bg-red px-6 py-6 text-center text-snow clay-float sm:py-8">
           <div aria-hidden="true" className="absolute inset-0 bg-snowdots opacity-25" />
-          <p className="relative font-display text-[clamp(1.5rem,4vw,2.25rem)] leading-tight font-semibold text-balance">
+          <p className="relative font-display text-[clamp(1.25rem,3vw,1.75rem)] leading-tight font-semibold text-balance">
             Christmas is more magical when you create it yourself.
           </p>
-          <p className="relative mt-2 text-snow">No sign-up needed. Everything you make stays on your device.</p>
+          <p className="relative mt-1.5 text-sm text-snow">No sign-up needed. Everything you make stays on your device.</p>
         </div>
       </section>
     </>
