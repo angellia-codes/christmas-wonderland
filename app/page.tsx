@@ -1,69 +1,152 @@
 import Image from "next/image";
+import Link from "next/link";
+import * as motion from "motion/react-client";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { activities } from "@/lib/activities";
+import { ActivityCard } from "@/components/activity-card";
+import { Rudy } from "@/components/rudy";
+import { clayButton } from "@/components/clay-button";
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay },
+});
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Hero */}
+      <section className="relative overflow-x-clip">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 -z-10 h-[85%] bg-gradient-to-b from-ice/60 to-cream"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:pt-14 lg:pb-20">
+          <div className="text-center lg:text-left">
+            <motion.p
+              {...rise(0)}
+              className="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-1.5 font-display text-sm font-semibold text-forest clay"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <Sparkles aria-hidden="true" className="size-4 text-gold-deep" />
+              Create. Decorate. Capture. Share.
+            </motion.p>
+            <motion.h1
+              {...rise(0.08)}
+              className="mt-5 text-[clamp(2.15rem,7.5vw,4rem)] leading-[1.05] font-bold tracking-tight text-red uppercase"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              Welcome to <span className="text-forest">Christmas Wonderland!</span>
+            </motion.h1>
+            <motion.p
+              {...rise(0.16)}
+              className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-muted sm:text-xl lg:mx-0"
+            >
+              The most wonderful time of the year is here. Let&rsquo;s make something magical!
+            </motion.p>
+            <motion.div {...rise(0.24)} className="mt-8">
+              <a href="#activities" className={clayButton("primary", "lg")}>
+                LET&rsquo;S PLAY!
+              </a>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: "spring", bounce: 0.3, duration: 0.9, delay: 0.1 }}
+            className="relative mx-auto w-full max-w-2xl"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <div className="overflow-hidden rounded-[32px] border-[6px] border-snow bg-ice clay-float">
+              <Image
+                src="/images/hero-village.png"
+                alt="A miniature clay Christmas village with snowy cottages, a gingerbread house and a big decorated tree"
+                width={1024}
+                height={688}
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+            <Rudy
+              bubble="left"
+              message="Hi, I'm Rudy! Pick an activity and let's make magic!"
+              className="absolute -right-2 -bottom-14 w-28 sm:-right-8 sm:w-40"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Activities */}
+      <section id="activities" className="scroll-mt-24 px-4 pt-10 pb-20 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-xl text-center">
+            <h2 className="text-[clamp(1.75rem,4.5vw,2.5rem)] font-semibold text-brown">
+              Pick a room in the village
+            </h2>
+            <p className="mt-2 text-lg text-muted">Four cozy workshops, each with its own little bit of magic.</p>
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {activities.map((a) => (
+              <li key={a.id}>
+                <ActivityCard activity={a} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* More fun */}
+      <section aria-labelledby="more-fun" className="px-4 pb-20 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="more-fun" className="text-center text-[clamp(1.5rem,4vw,2.25rem)] font-semibold text-brown">
+            More Christmas fun
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <Link
+              href="/fun-corner"
+              className="group flex items-center gap-4 rounded-panel bg-pink/50 p-5 clay transition-transform duration-200 ease-squish hover:-translate-y-1 sm:gap-6 sm:p-6"
+            >
+              <Image src="/images/mystery-gift.png" alt="" width={256} height={256} className="size-24 shrink-0 object-contain sm:size-32" />
+              <span>
+                <span className="block font-display text-xl font-semibold text-brown">Fun Corner</span>
+                <span className="mt-1 block text-muted">Open a mystery gift, shake the snow globe and spin the lucky wheel.</span>
+                <span className="mt-2 inline-flex items-center gap-1 font-display font-semibold text-berry">
+                  Let&apos;s play <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </span>
+            </Link>
+            <Link
+              href="/christmas-passport"
+              className="group flex items-center gap-4 rounded-panel bg-gold/35 p-5 clay transition-transform duration-200 ease-squish hover:-translate-y-1 sm:gap-6 sm:p-6"
+            >
+              <span className="grid size-24 shrink-0 grid-cols-2 gap-1 sm:size-32" aria-hidden="true">
+                {activities.map((a) => (
+                  <Image key={a.id} src={a.image} alt="" width={64} height={64} className="size-full rounded-full bg-snow object-contain p-1" />
+                ))}
+              </span>
+              <span>
+                <span className="block font-display text-xl font-semibold text-brown">Christmas Passport</span>
+                <span className="mt-1 block text-muted">Collect a stamp in every studio and unlock your own Christmas certificate.</span>
+                <span className="mt-2 inline-flex items-center gap-1 font-display font-semibold text-berry">
+                  See my stamps <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing band */}
+      <section className="px-4 pb-16 sm:px-6">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-panel bg-red px-6 py-10 text-center text-snow clay-float sm:py-12">
+          <div aria-hidden="true" className="absolute inset-0 bg-snowdots opacity-25" />
+          <p className="relative font-display text-[clamp(1.5rem,4vw,2.25rem)] leading-tight font-semibold text-balance">
+            Christmas is more magical when you create it yourself.
+          </p>
+          <p className="relative mt-2 text-snow">No sign-up needed. Everything you make stays on your device.</p>
+        </div>
+      </section>
+    </>
   );
 }
