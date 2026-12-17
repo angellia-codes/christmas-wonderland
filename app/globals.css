@@ -133,6 +133,11 @@
   60% { opacity: 1; transform: scale(0.94) rotate(-4deg); }
   100% { transform: scale(1) rotate(0); }
 }
+/* Music player bars */
+@keyframes eq {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1); }
+}
 @keyframes wiggle {
   0%, 100% { transform: rotate(0); }
   20% { transform: rotate(-7deg) scale(1.04); }
