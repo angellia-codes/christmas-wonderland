@@ -1,6 +1,8 @@
 import { festive, fredoka, loadCanvasFonts, nunito } from "../editor/fonts";
 import { stampInfo, stampKinds } from "./stamps";
 
+const count = ["zero", "one", "two", "three", "four", "five", "six"];
+
 const W = 1600;
 const H = 1130;
 
@@ -17,10 +19,11 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.roundRect(x, y, w, h, r);
 }
 
-/** Draw the "all four stamps" certificate and return it as a PNG data URL. */
-export async function drawCertificate(name: string, earnedOn: Date) {
+/** Draw the "all stamps" certificate and return it as a PNG data URL.
+ *  `kinds` are the stamps to show: all of them, or the original four for an older certificate. */
+export async function drawCertificate(name: string, earnedOn: Date, kinds = stampKinds) {
   await loadCanvasFonts();
-  const [rudy, ...stamps] = await Promise.all([loadImage("/images/rudy-wave.png"), ...stampKinds.map((k) => loadImage(stampInfo[k].image))]);
+  const [rudy, ...stamps] = await Promise.all([loadImage("/images/rudy-wave.png"), ...kinds.map((k) => loadImage(stampInfo[k].image))]);
 
   const c = document.createElement("canvas");
   c.width = W;
@@ -80,12 +83,16 @@ export async function drawCertificate(name: string, earnedOn: Date) {
 
   ctx.fillStyle = "#8A7568";
   ctx.font = `600 34px ${body}`;
-  ctx.fillText("collected all four Christmas Passport stamps and is an", W / 2, 560);
+  ctx.fillText(`collected all ${count[kinds.length] ?? kinds.length} Christmas Passport stamps and is an`, W / 2, 560);
   ctx.fillText("official North Pole Creator!", W / 2, 606);
 
-  // The four stamps
-  stampKinds.forEach((k, i) => {
-    const cx = W / 2 + (i - 1.5) * 250;
+  // The stamps, centred in a row
+  // Five stamps sit a little left and closer together so the last label clears Rudy.
+  const five = kinds.length > 4;
+  const gap = five ? 220 : 250;
+  const mid = five ? W / 2 - 70 : W / 2;
+  kinds.forEach((k, i) => {
+    const cx = mid + (i - (kinds.length - 1) / 2) * gap;
     const cy = 760;
     ctx.save();
     ctx.translate(cx, cy);
@@ -105,7 +112,7 @@ export async function drawCertificate(name: string, earnedOn: Date) {
     ctx.drawImage(stamps[i], -62, -62, 124, 124);
     ctx.restore();
     ctx.fillStyle = "#59443A";
-    ctx.font = `600 24px ${display}`;
+    ctx.font = `600 ${five ? 20 : 24}px ${display}`;
     ctx.fillText(stampInfo[k].name, cx, cy + 135);
   });
 

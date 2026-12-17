@@ -81,11 +81,12 @@ export default function Home() {
             <h2 className="text-[clamp(1.75rem,4.5vw,2.5rem)] font-semibold text-brown">
               Pick a room in the village
             </h2>
-            <p className="mt-2 text-lg text-muted">Four cozy workshops, each with its own little bit of magic.</p>
+            <p className="mt-2 text-lg text-muted">Five cozy workshops, each with its own little bit of magic.</p>
           </div>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 5 cards: 2 + 2 + 1 (centred) on tablets, 3 + 2 (centred) on desktop. */}
+          <ul className="mt-10 grid gap-5 sm:grid-cols-4 lg:grid-cols-6">
             {activities.map((a) => (
-              <li key={a.id}>
+              <li key={a.id} className="sm:col-span-2 sm:last:col-start-2 lg:last:col-start-auto lg:nth-4:col-start-2">
                 <ActivityCard activity={a} />
               </li>
             ))}
@@ -117,9 +118,16 @@ export default function Home() {
               href="/christmas-passport"
               className="group flex items-center gap-4 rounded-panel bg-gold/35 p-5 clay transition-transform duration-200 ease-squish hover:-translate-y-1 sm:gap-6 sm:p-6"
             >
-              <span className="grid size-24 shrink-0 grid-cols-2 gap-1 sm:size-32" aria-hidden="true">
-                {activities.map((a) => (
-                  <Image key={a.id} src={a.image} alt="" width={64} height={64} className="size-full rounded-full bg-snow object-contain p-1" />
+              <span className="grid size-24 shrink-0 grid-cols-3 place-items-center gap-0.5 sm:size-32" aria-hidden="true">
+                {activities.map((a, i) => (
+                  <Image
+                    key={a.id}
+                    src={a.image}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className={`size-full rounded-full bg-snow object-contain p-0.5 ${i === 3 ? "col-start-1 translate-x-1/2" : i === 4 ? "translate-x-1/2" : ""}`}
+                  />
                 ))}
               </span>
               <span>

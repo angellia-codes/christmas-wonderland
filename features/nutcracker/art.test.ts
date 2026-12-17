@@ -54,8 +54,8 @@ describe("HIT_BOXES", () => {
     expect(HIT_BOXES.map((b) => b.part).sort()).toEqual(Object.keys(PART_STYLES).sort());
   });
 
-  it("is at least 44 px on its short side on a 375 px wide stage", () => {
-    const scale = 375 / 800;
+  it("is at least 44 px on its short side on a 375 px phone (stage about 310 px wide)", () => {
+    const scale = 310 / 800;
     for (const b of HIT_BOXES) expect(Math.min(b.w, b.h) * scale).toBeGreaterThanOrEqual(44);
   });
 

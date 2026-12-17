@@ -221,14 +221,15 @@ function hat(style: string, c: string) {
 export const drawPart: Record<PartId, (style: string, color: string) => string> = { boots, trousers, jacket, belt, face, hat };
 
 /** Tap targets in artwork units, listed bottom to top: the last one wins where they overlap.
- *  Each is at least 110 units on its short side (≥ 44 px when the stage is 375 px wide). */
+ *  Each is at least 120 units on its short side: ≥ 44 px even on a 375 px phone, where the
+ *  stage is only about 310 px wide. */
 export const HIT_BOXES: { part: PartId; x: number; y: number; w: number; h: number }[] = [
-  { part: "boots", x: 270, y: 762, w: 260, h: 118 },
-  { part: "trousers", x: 288, y: 596, w: 224, h: 166 },
+  { part: "boots", x: 270, y: 760, w: 260, h: 124 },
+  { part: "trousers", x: 288, y: 596, w: 224, h: 164 },
   { part: "jacket", x: 205, y: 384, w: 390, h: 272 },
   { part: "face", x: 278, y: 190, w: 244, h: 284 },
   { part: "hat", x: 270, y: 0, w: 300, h: 214 },
-  { part: "belt", x: 270, y: 546, w: 260, h: 112 },
+  { part: "belt", x: 270, y: 541, w: 260, h: 122 },
 ];
 
 /* ── extras (stickers) ────────────────────────────────────────── */
@@ -255,42 +256,57 @@ export const medal: Asset = {
     ),
 };
 
+/** A pair, spaced to sit on both shoulders at scale 1. */
 export const epaulettes: Asset = {
   key: "epaulettes",
   label: "Gold epaulettes",
-  w: 220,
-  h: 80,
+  w: 360,
+  h: 84,
   color: GOLD,
   draw: (c) => {
     const pad = (x: number) =>
-      `<ellipse cx="${x}" cy="30" rx="46" ry="24" fill="url(#g)"/>` +
-      Array.from({ length: 7 }, (_, i) => `<path d="M${x - 39 + i * 13} 44v26" stroke="${dark(c, 0.15)}" stroke-width="7" stroke-linecap="round"/>`).join("") +
-      shine(x - 14, 22, 10, 5, 0.5);
-    return svg(220, 80, `<defs>${rg("g", c)}</defs>${pad(56)}${pad(164)}`);
+      `<ellipse cx="${x}" cy="32" rx="48" ry="26" fill="url(#g)"/>` +
+      Array.from({ length: 7 }, (_, i) => `<path d="M${x - 39 + i * 13} 48v26" stroke="${dark(c, 0.15)}" stroke-width="7" stroke-linecap="round"/>`).join("") +
+      shine(x - 14, 24, 10, 5, 0.5);
+    return svg(360, 84, `<defs>${rg("g", c)}</defs>${pad(52)}${pad(308)}`);
   },
 };
 
+/** Drawn on the diagonal in a square box, so it sits nicely in the tray and at the hip. */
 export const candySword: Asset = {
   key: "candy-sword",
   label: "Candy-cane sword",
-  w: 64,
-  h: 180,
+  w: 150,
+  h: 150,
   color: RED,
   draw: (c) => {
     const blade = "M32 12V128";
     return svg(
-      64,
-      180,
-      `<defs>${rg("k", GOLD)}</defs>
+      150,
+      150,
+      `<defs>${rg("k", GOLD)}</defs><g transform="translate(117 0) rotate(45) translate(-32 0) scale(.86)">
       <path d="${blade}" stroke="${dark(CREAM, 0.12)}" stroke-width="22" stroke-linecap="round"/>
       <path d="${blade}" stroke="${CREAM}" stroke-width="18" stroke-linecap="round"/>
       <path d="${blade}" stroke="${c}" stroke-width="18" stroke-dasharray="12 12"/>
       <path d="M27 18V124" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
       <rect x="6" y="128" width="52" height="14" rx="7" fill="url(#k)"/>
       <rect x="25" y="140" width="14" height="26" rx="6" fill="${BROWN}"/>
-      <circle cx="32" cy="170" r="8" fill="url(#k)"/>`,
+      <circle cx="32" cy="170" r="8" fill="url(#k)"/></g>`,
     );
   },
+};
+
+/** Where each extra lands when tapped (artwork units), and how big. */
+export const EXTRA_SPOTS: Record<string, { x: number; y: number; scale: number }> = {
+  medal: { x: 345, y: 480, scale: 1.3 },
+  epaulettes: { x: 400, y: 404, scale: 1 },
+  "candy-sword": { x: 615, y: 640, scale: 1.3 },
+  drum: { x: 560, y: 720, scale: 1.4 },
+  wreath: { x: 455, y: 480, scale: 1 },
+  holly: { x: 450, y: 196, scale: 0.9 },
+  snowflake: { x: 190, y: 220, scale: 1.2 },
+  star: { x: 610, y: 180, scale: 1.2 },
+  gift: { x: 220, y: 800, scale: 1.3 },
 };
 
 export const drum: Asset = {

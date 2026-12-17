@@ -14,6 +14,7 @@ const challenges = [
   { short: "Gold tree", text: "Decorate a tree with only gold decorations.", href: "/tree-studio", color: "#39765A" },
   { short: "Antler pic", text: "Take a photo wearing reindeer antlers.", href: "/photo-booth", color: "#F5C66A" },
   { short: "Snowman", text: "Bake a snowman cookie with a big smile.", href: "/cookie-studio", color: "#5B8FB0" },
+  { short: "Pink soldier", text: "Dress a nutcracker in all pink.", href: "/nutcracker-studio", color: "#39765A" },
 ];
 const N = challenges.length;
 const SEG = 360 / N;

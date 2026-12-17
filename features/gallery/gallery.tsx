@@ -12,8 +12,8 @@ import { drawCollage } from "./collage";
 import { Choice, Modal, Toast } from "../editor/ui";
 import { deleteCreation, listCreations, type Creation, type Kind } from "./store";
 
-const kindLabel: Record<Kind, string> = { tree: "Tree", cookie: "Cookie", card: "Card", photo: "Photo" };
-const kindPill: Record<Kind, string> = { tree: "bg-mint", cookie: "bg-gold/60", card: "bg-pink/70", photo: "bg-ice" };
+const kindLabel: Record<Kind, string> = { tree: "Tree", cookie: "Cookie", card: "Card", photo: "Photo", nutcracker: "Nutcracker" };
+const kindPill: Record<Kind, string> = { tree: "bg-mint", cookie: "bg-gold/60", card: "bg-pink/70", photo: "bg-ice", nutcracker: "bg-pink/40" };
 const hrefFor = (c: Creation) => `${activities.find((a) => a.id === c.kind)!.href}?edit=${c.id}`;
 const fileName = (c: Creation) =>
   `${
@@ -312,7 +312,7 @@ function Empty({ bubble, text }: { bubble: string; text: string }) {
     <div className="flex flex-col items-center gap-4 py-10 text-center">
       <Rudy message={bubble} bubble="top" className="relative w-36" />
       <p className="max-w-md text-muted">{text}</p>
-      <ul className="mt-2 grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+      <ul className="mt-2 flex w-full max-w-4xl flex-wrap justify-center gap-3 *:w-[calc(50%-0.375rem)] sm:*:w-36">
         {activities.map((a) => (
           <li key={a.id}>
             <Link

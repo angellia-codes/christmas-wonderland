@@ -1,5 +1,5 @@
 export type Activity = {
-  id: "tree" | "cookie" | "card" | "photo";
+  id: "tree" | "cookie" | "card" | "photo" | "nutcracker";
   name: string;
   navLabel: string;
   href: string;
@@ -45,6 +45,15 @@ export const activities: Activity[] = [
     description: "Snap or upload a photo and add Santa hats and antlers.",
     image: "/images/card-photo.png",
     plate: "bg-ice",
+  },
+  {
+    id: "nutcracker",
+    name: "Decor your Nutcracker",
+    navLabel: "Nutcracker",
+    href: "/nutcracker-studio",
+    description: "Dress a toy soldier part by part, then pin on medals and a drum.",
+    image: "/images/card-nutcracker.png",
+    plate: "bg-pink/40",
   },
 ];
 

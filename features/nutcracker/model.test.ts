@@ -4,6 +4,7 @@ import {
   DEFAULT_SETTINGS,
   PALETTE,
   PART_STYLES,
+  limitPlaqueInput,
   normalizePlaque,
   setPart,
   surpriseMe,
@@ -106,4 +107,10 @@ describe("normalizePlaque", () => {
     expect(normalizePlaque("")).toBe("");
     expect(normalizePlaque("    ")).toBe("");
   });
+});
+
+describe("limitPlaqueInput", () => {
+  it("keeps a trailing space while typing", () => expect(limitPlaqueInput("Nina ")).toBe("Nina "));
+  it("drops leading spaces", () => expect(limitPlaqueInput("  Bo")).toBe("Bo"));
+  it("caps a 40-character paste at 16", () => expect(limitPlaqueInput("y".repeat(40))).toBe("y".repeat(16)));
 });

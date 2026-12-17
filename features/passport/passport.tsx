@@ -9,14 +9,17 @@ import { downloadDataUrl } from "../editor/model";
 import { Toast } from "../editor/ui";
 import { drawCertificate } from "./certificate";
 import { Stamp } from "./stamp";
-import { stampInfo, stampKinds, useStamps } from "./stamps";
+import { stampInfo, stampKinds, useCertified, useStamps } from "./stamps";
 
 const dateText = (t: number) => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
 export function Passport() {
   const stamps = useStamps();
   const earned = stampKinds.filter((k) => stamps[k]).length;
-  const complete = earned === stampKinds.length;
+  const total = stampKinds.length;
+  // Visitors who finished the old 4-stamp passport keep their certificate.
+  const complete = useCertified();
+  const certKinds = stampKinds.filter((k) => stamps[k]);
   const [name, setName] = useState("");
   const [cert, setCert] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -27,7 +30,7 @@ export function Passport() {
   const make = async (download: boolean) => {
     setBusy(true);
     try {
-      const url = await drawCertificate(name, lastEarned);
+      const url = await drawCertificate(name, lastEarned, certKinds);
       setCert(url);
       if (download) {
         await downloadDataUrl(url, "christmas-certificate.png");
@@ -46,20 +49,20 @@ export function Passport() {
         <div>
           <h1 className="text-[clamp(1.75rem,5vw,2.75rem)] leading-tight font-semibold text-red">Christmas Passport</h1>
           <p className="mt-1 max-w-xl text-muted">
-            Download or save something you made in each studio to collect its stamp. Collect all four for a special certificate!
+            Download or save something you made in each studio to collect its stamp. Collect all {total} for a special certificate!
           </p>
         </div>
-        <div className="w-full sm:w-64" aria-label={`${earned} of 4 stamps collected`}>
+        <div className="w-full sm:w-64" aria-label={`${earned} of ${total} stamps collected`}>
           <p className="mb-1.5 font-display font-semibold text-brown">
-            {earned} of 4 stamps
+            {earned} of {total} stamps
           </p>
           <div className="h-4 overflow-hidden rounded-full bg-cream-deep" aria-hidden>
-            <div className="h-full rounded-full bg-gold transition-[width] duration-700 ease-squish" style={{ width: `${(earned / 4) * 100}%` }} />
+            <div className="h-full rounded-full bg-gold transition-[width] duration-700 ease-squish" style={{ width: `${(earned / total) * 100}%` }} />
           </div>
         </div>
       </div>
 
-      <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
         {stampKinds.map((k) => {
           const s = stampInfo[k];
           const when = stamps[k];
@@ -127,7 +130,7 @@ export function Passport() {
             ) : (
               <p className="mt-3 flex items-center gap-2 text-muted">
                 <Lock className="size-5 shrink-0" aria-hidden />
-                Unlocks when all four stamps are collected. {4 - earned} to go!
+                Unlocks when all {total} stamps are collected. {total - earned} to go!
               </p>
             )}
           </div>

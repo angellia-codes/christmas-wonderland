@@ -102,11 +102,17 @@ export function surpriseMe(s: Settings, rng: () => number = Math.random): Settin
   return { ...s, parts: { ...s.parts, jacket: { ...jacket, color } } };
 }
 
+const graphemes = (s: string) => Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(s), (g) => g.segment);
+
 /** Trim, then cap at 16 user-visible characters without splitting an emoji. */
 export function normalizePlaque(input: string): string {
-  const t = input.trim();
-  if (!t) return "";
-  const seg = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-  const chars = Array.from(seg.segment(t), (g) => g.segment);
-  return chars.length <= PLAQUE_MAX ? t : chars.slice(0, PLAQUE_MAX).join("").trimEnd();
+  return limitPlaqueInput(input).trimEnd();
+}
+
+/** While typing: drop leading spaces and cap at 16 characters, but keep a trailing space
+ *  so the visitor can type the next word. `normalizePlaque` tidies up afterwards. */
+export function limitPlaqueInput(input: string): string {
+  const t = input.trimStart();
+  const chars = graphemes(t);
+  return chars.length <= PLAQUE_MAX ? t : chars.slice(0, PLAQUE_MAX).join("");
 }

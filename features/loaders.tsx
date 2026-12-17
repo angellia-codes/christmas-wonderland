@@ -16,3 +16,4 @@ export const TreeStudio = dynamic(() => import("./tree-studio/tree-studio"), { s
 export const CookieStudio = dynamic(() => import("./cookie-studio/cookie-studio"), { ssr: false, loading: Loading });
 export const CardStudio = dynamic(() => import("./card-studio/card-studio"), { ssr: false, loading: Loading });
 export const PhotoBooth = dynamic(() => import("./photo-booth/photo-booth"), { ssr: false, loading: Loading });
+export const NutcrackerStudio = dynamic(() => import("./nutcracker/nutcracker-studio"), { ssr: false, loading: Loading });
