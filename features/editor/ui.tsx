@@ -49,11 +49,17 @@ export function Swatches({
   value,
   onChange,
   label,
+  size = "md",
+  names,
 }: {
-  colors: string[];
+  colors: readonly string[];
   value?: string;
   onChange: (c: string) => void;
   label: string;
+  /** "lg" = 44 px swatches, for studios where colour is the main control. */
+  size?: "md" | "lg";
+  /** Friendly colour names for screen readers (hex codes otherwise). */
+  names?: Record<string, string>;
 }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
@@ -65,9 +71,10 @@ export function Swatches({
             type="button"
             role="radio"
             aria-checked={on}
-            aria-label={c}
+            aria-label={names?.[c] ?? c}
+            title={names?.[c]}
             onClick={() => onChange(c)}
-            className={`size-10 rounded-full border-4 transition-transform active:scale-90 ${
+            className={`${size === "lg" ? "size-11" : "size-10"} rounded-full border-4 transition-transform active:scale-90 ${
               on ? "scale-110 border-brown" : "border-snow hover:scale-105"
             }`}
             style={{ background: c, boxShadow: "inset 0 -3px 0 rgb(0 0 0 / .12), 0 2px 6px rgb(89 68 58 / .25)" }}

@@ -20,6 +20,8 @@ type Props = {
   onDropAsset?: (key: string, x: number, y: number) => void;
   /** Non-interactive art under the items (tree, cookie, card background, photos). */
   background?: ReactNode;
+  /** Tappable art between the background and the items (the nutcracker's parts). */
+  figure?: ReactNode;
   /** Non-interactive art above the items (photo frames). */
   overlay?: ReactNode;
   stageRef: RefObject<Konva.Stage | null>;
@@ -98,6 +100,7 @@ export function EditorCanvas({ stageRef, ...p }: Props) {
           onTouchStart={(e) => e.target === e.target.getStage() && p.onSelect(null)}
         >
           <Layer listening={false}>{p.background}</Layer>
+          {p.figure && <Layer>{p.figure}</Layer>}
           <Layer>
             {p.items.map((it) =>
               it.type === "sticker" ? (
